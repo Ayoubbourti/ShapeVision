@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="lead">Vue d'ensemble de l'index chargé et des performances mesurées (leave-one-out).</p>
+  </div>
+</div>
+<div id="alert" class="alert" role="alert" hidden></div>
+
+<section class="kpis" id="stats" aria-label="Indicateurs clés">
+  <div class="card shimmer sk-kpi"></div><div class="card shimmer sk-kpi"></div><div class="card shimmer sk-kpi"></div><div class="card shimmer sk-kpi"></div><div class="card shimmer sk-kpi"></div>
+</section>
+
+<div class="row cols-21 section-gap">
+  <section class="card">
+    <div class="card-head"><div><h2>Performance expérimentale</h2><p>MAP par distance et par vecteur de descripteurs, mesurée sur toute l'évaluation.</p></div></div>
+    <div class="card-body"><div id="perfChart" class="chart"><div class="shimmer sk-block"></div></div></div>
+  </section>
+  <section class="card">
+    <div class="card-head"><div><h2>Répartition des classes</h2><p id="classSub">Images indexées par classe.</p></div></div>
+    <div class="card-body"><div id="classChart" class="chart"><div class="shimmer sk-block"></div></div></div>
+  </section>
+</div>
+
+<div class="row cols-12 section-gap">
+  <section class="card">
+    <div class="card-head"><div><h2>Accès rapide</h2><p>Lancez une recherche à partir d'une image de chaque classe.</p></div>
+      <a class="btn btn-sm" href="/search">Ouvrir le studio</a></div>
+    <div class="card-body"><div id="quick" class="quick"><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div></div></div>
+  </section>
+  <section class="card">
+    <div class="card-head"><div><h2>Meilleures configurations</h2><p>Classées par MAP.</p></div></div>
+    <div class="card-body flush"><div id="bestTable" class="table-wrap"><div class="shimmer sk-block"></div></div></div>
+  </section>
+</div>
+
+<details class="card section-gap">
+  <summary><span>Paramètres du moteur<small>Prétraitement et extraction utilisés pour construire l'index.</small></span></summary>
+  <div class="card-body details"><div id="params" class="table-wrap"></div></div>
+</details>
+{% endblock %}

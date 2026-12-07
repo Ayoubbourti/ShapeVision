@@ -1,0 +1,7 @@
+kind,strict_scaler,MAP,P@10
+shape,True,0.813578,0.846927
+shape,False,0.813586,0.847486
+skeleton,True,0.620263,0.686592
+skeleton,False,0.620268,0.686592
+combined,True,0.793931,0.849162
+combined,False,0.793958,0.849721

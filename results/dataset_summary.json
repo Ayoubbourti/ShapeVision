@@ -1,0 +1,50 @@
+{
+  "n_files": 180,
+  "extensions": {
+    ".jpg": 180
+  },
+  "classes": {
+    "apple": 20,
+    "bat": 20,
+    "bell": 20,
+    "bird": 20,
+    "camel": 19,
+    "car": 1,
+    "carriage": 20,
+    "children": 20,
+    "chopper": 20,
+    "classic": 20
+  },
+  "n_classes": 10,
+  "class_imbalance_ratio_max_min": 20.0,
+  "sizes_unique": 80,
+  "width_min_max": [
+    59,
+    1110
+  ],
+  "height_min_max": [
+    64,
+    819
+  ],
+  "max_rgb_channel_diff": 4,
+  "pct_not_binary_mean": 0.044011111111111105,
+  "n_unique_gray_median": 28.5,
+  "border_mean_min_max": [
+    0.0,
+    21.21
+  ],
+  "pct_white_min_max": [
+    7.28,
+    70.82
+  ],
+  "images_object_white_on_black": 180,
+  "images_black_object_on_white": 0,
+  "images_pct_white_gt_50": 40,
+  "images_where_minority_rule_fails": 40,
+  "max_diff_fixed127_vs_otsu_pct": 0.0,
+  "max_second_cc_area_px": 20,
+  "images_with_multiple_components": 4,
+  "images_with_multiple_significant_components": 0,
+  "images_with_holes": 33,
+  "images_touching_border": 48
+}

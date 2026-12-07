@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Image Search</h1>
+    <p class="lead">Chargez une silhouette ou choisissez une image de la base, puis réglez le vecteur, la distance et K. Les résultats viennent du moteur CBIR Python.</p>
+  </div>
+</div>
+<div id="alert" class="alert" role="alert" hidden></div>
+
+<div class="studio">
+  <form id="searchForm" class="card panel-controls" novalidate>
+    <div class="ctl-sec">
+      <div class="ctl-title">Image requête <small id="fileName"></small></div>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choisir ou déposer une image">
+        <div class="d-empty">
+          <span class="d-ico"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg></span>
+          <strong>Déposez une image ici</strong>
+          <small>ou cliquez pour parcourir · JPG, PNG, BMP, TIFF, GIF, WebP</small>
+        </div>
+        <input type="file" id="file" name="image" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,.gif,.webp" hidden>
+      </div>
+      <div class="or">ou image de la base</div>
+      <div class="pick-row">
+        <select id="imageName" name="image_name" aria-label="Image de la base"><option value="">— aucune —</option></select>
+        <button type="button" class="btn" id="browseBtn"><svg class="ico sm" aria-hidden="true"><use href="#i-grid"/></svg>Parcourir</button>
+      </div>
+    </div>
+
+    <div class="ctl-sec">
+      <div class="ctl-title">Descripteurs</div>
+      <div class="opts" id="kindOpts" role="radiogroup" aria-label="Vecteur de descripteurs">
+        <label class="opt"><input type="radio" name="kind" value="shape"><span class="box"><span class="o-ico shape"><svg class="ico" aria-hidden="true"><use href="#i-shape"/></svg></span><span class="o-t"><b>Forme / contour</b><small>Géométrie globale</small></span><span class="o-dims" data-dim="shape"></span></span></label>
+        <label class="opt"><input type="radio" name="kind" value="skeleton"><span class="box"><span class="o-ico skeleton"><svg class="ico" aria-hidden="true"><use href="#i-skeleton"/></svg></span><span class="o-t"><b>Squelette</b><small>Structure topologique</small></span><span class="o-dims" data-dim="skeleton"></span></span></label>
+        <label class="opt"><input type="radio" name="kind" value="combined" checked><span class="box"><span class="o-ico combined"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="o-t"><b>Combiné</b><small>Forme + squelette</small></span><span class="o-dims" data-dim="combined"></span></span></label>
+      </div>
+    </div>
+
+    <div class="ctl-sec">
+      <div class="ctl-title">Distance</div>
+      <div class="seg" role="radiogroup" aria-label="Distance">
+        <label><input type="radio" name="metric" value="euclidean" checked><span>Euclidienne</span></label>
+        <label><input type="radio" name="metric" value="manhattan"><span>Manhattan</span></label>
+        <label><input type="radio" name="metric" value="cosine"><span>Cosinus</span></label>
+      </div>
+      <div class="ctl-title" id="kTitle">Top-K</div>
+      <div class="seg" role="radiogroup" aria-labelledby="kTitle" id="kSeg">
+        <label><input type="radio" name="k" value="5"><span>5</span></label>
+        <label><input type="radio" name="k" value="10" checked><span>10</span></label>
+        <label><input type="radio" name="k" value="20"><span>20</span></label>
+        <label><input type="radio" name="k" value="50"><span>50</span></label>
+      </div>
+    </div>
+
+    <div class="ctl-sec">
+      <button type="submit" id="go" class="btn btn-primary btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Rechercher</button>
+    </div>
+  </form>
+
+  <section class="stage" id="stage" aria-live="polite">
+    <div id="idle" class="card">
+      <div class="empty">
+        <span class="e-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
+        <h3>Prêt pour une recherche</h3>
+        <p>Chargez une silhouette ou choisissez une image de la base : les images les plus proches apparaîtront ici, classées par distance.</p>
+      </div>
+    </div>
+    <div id="loading" hidden>
+      <div class="card"><div class="card-pad"><div class="shimmer sk-block"></div></div></div>
+      <div class="results section-gap"><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div></div>
+    </div>
+    <div id="out" class="stack" hidden>
+      <div class="card query-card">
+        <div class="q-visual">
+          <div class="q-frame"><img id="qImg" alt="Image requête"></div>
+          <div class="seg" id="qTabs" role="tablist" aria-label="Représentation de la requête">
+            <button type="button" class="active" data-view="original">Image</button>
+            <button type="button" data-view="contour">Contour</button>
+            <button type="button" data-view="skeleton">Squelette</button>
+          </div>
+        </div>
+        <div class="q-info"><div id="qInfo" class="stack"></div></div>
+      </div>
+      <div class="results-head">
+        <div><h2>Images similaires</h2><p id="resSub"></p></div>
+        <div class="seg fit" id="viewTabs" role="tablist" aria-label="Représentation des résultats">
+          <button type="button" class="tab active" data-view="original">Image</button>
+          <button type="button" class="tab" data-view="contour">Contour</button>
+          <button type="button" class="tab" data-view="skeleton">Squelette</button>
+        </div>
+      </div>
+      <div id="results" class="results"></div>
+      <div id="relNote" class="legend-note" hidden>
+        <span><i class="dot ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Même classe que la requête</span>
+        <span><i class="dot ko"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></i>Autre classe</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="pickDlg" aria-labelledby="pickTitle">
+  <div class="dlg-head"><div><h2 id="pickTitle">Choisir une image de la base</h2></div>
+    <form method="dialog"><button class="icon-btn" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+  <div class="dlg-body"><div id="pickChips" class="chips-scroll"></div><div id="pickGrid" class="picker-grid"></div></div>
+</dialog>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody" class="dlg-inner"></div></dialog>
+{% endblock %}

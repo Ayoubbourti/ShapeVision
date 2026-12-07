@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shapevision"
+version = "1.0.0"
+description = "CBIR par descripteurs de forme, contour et squelette"
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python-headless", "scikit-image", "scipy", "pandas", "matplotlib", "Pillow", "flask"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

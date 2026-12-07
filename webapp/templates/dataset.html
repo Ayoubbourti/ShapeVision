@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Dataset Explorer</h1>
+    <p class="lead">Parcourez les images indexées, leurs contours et leurs squelettes calculés par le moteur.</p>
+  </div>
+</div>
+<div id="alert" class="alert" role="alert" hidden></div>
+
+<section class="card">
+  <div class="card-pad stack">
+    <div class="toolbar">
+      <div class="search-input"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="input" id="q" type="text" placeholder="Rechercher un nom de fichier" aria-label="Rechercher par nom de fichier" autocomplete="off"></div>
+      <div class="seg fit" id="viewTabs" role="tablist" aria-label="Représentation">
+        <button type="button" class="tab active" data-view="original">Image</button>
+        <button type="button" class="tab" data-view="contour">Contour</button>
+        <button type="button" class="tab" data-view="skeleton">Squelette</button>
+      </div>
+    </div>
+    <div id="chips" class="chips-scroll" aria-label="Filtrer par classe"></div>
+  </div>
+  <div class="card-body">
+    <div class="count-line"><span id="countLine"></span></div>
+    <div id="grid" class="gallery"><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div><div class="shimmer sk-sq"></div></div>
+    <div id="noMatch" class="empty" hidden>
+      <span class="e-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
+      <h3>Aucune image trouvée</h3><p>Aucun fichier ne correspond à cette recherche dans la classe sélectionnée.</p>
+      <button type="button" class="btn btn-sm" id="resetFilters">Réinitialiser les filtres</button>
+    </div>
+  </div>
+</section>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody" class="dlg-inner"></div></dialog>
+{% endblock %}

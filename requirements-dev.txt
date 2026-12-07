@@ -1,0 +1,7 @@
+-r requirements.txt
+# tests, notebooks, rapport PDF
+pytest>=8.0
+nbformat>=5.9
+nbclient>=0.9
+ipykernel>=6.29
+reportlab>=4.0

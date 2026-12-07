@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Descriptor Analysis</h1>
+    <p class="lead">Pouvoir discriminant et redondance des descripteurs de forme et de squelette, calculés sur l'index.</p>
+  </div>
+</div>
+<div id="alert" class="alert" role="alert" hidden></div>
+
+<div class="row cols-12">
+  <section class="card">
+    <div class="card-head"><div><h2>Catalogue des descripteurs</h2><p>Classés par rapport de Fisher (inter / intra-classe). Plus il est élevé, plus le descripteur sépare les classes (indicatif, univarié).</p></div></div>
+    <div class="card-body">
+      <div class="stack">
+        <div class="seg" id="groupTabs" role="tablist" aria-label="Groupe de descripteurs">
+          <button type="button" class="active" data-g="all">Tous</button>
+          <button type="button" data-g="shape">Forme</button>
+          <button type="button" data-g="skel">Squelette</button>
+        </div>
+        <div id="featList" class="feat-list" role="listbox" aria-label="Descripteurs"><div class="shimmer sk-block"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head"><div><h2 id="featTitle">Moyenne par classe</h2><p>Moyenne ± écart-type du descripteur sélectionné pour chaque classe.</p></div>
+      <div class="field"><label for="feat" class="label">Descripteur</label><select id="feat"></select></div></div>
+    <div class="card-body stack">
+      <div id="featInsight" class="insight"></div>
+      <div id="classMeans" class="chart"></div>
+    </div>
+  </section>
+</div>
+
+<div class="row cols-2 section-gap">
+  <section class="card">
+    <div class="card-head"><div><h2>Aperçu d'une image</h2><p>Image, contour et squelette calculés, avec les valeurs des descripteurs.</p></div></div>
+    <div class="card-body stack">
+      <div class="field"><label for="prevImg" class="label">Image</label><select id="prevImg"></select></div>
+      <div id="prevViews" class="view-triple"></div>
+      <div id="prevVals" class="row cols-2"></div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head"><div><h2>Comparer deux classes</h2><p>Écart standardisé des moyennes par descripteur (A − B), en unités d'écart-type commun.</p></div></div>
+    <div class="card-body stack">
+      <div class="row cols-2">
+        <div class="field"><label for="clsA" class="label">Classe A</label><select id="clsA"></select></div>
+        <div class="field"><label for="clsB" class="label">Classe B</label><select id="clsB"></select></div>
+      </div>
+      <div id="compare" class="chart"></div>
+    </div>
+  </section>
+</div>
+
+<section class="card section-gap">
+  <div class="card-head"><div><h2>Corrélation entre descripteurs</h2><p>Corrélation de Pearson sur les z-scores. Les paires fortement corrélées apportent une information redondante.</p></div>
+    <div class="heat-scale"><span>−1</span><span class="ramp"></span><span>+1</span></div></div>
+  <div class="card-body"><div class="row cols-21">
+    <div id="heat" class="heat-wrap chart"></div>
+    <div><h3>Paires très corrélées</h3><p class="muted" id="redSub">|r| ≥ 0,9</p><div id="redundant" class="pairs section-gap"></div></div>
+  </div></div>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Evaluation</h1>
+    <p class="lead">Protocole leave-one-out : la requête est retirée de la base et du scaler. Precision@K, Recall@K et MAP lus directement dans les CSV d'évaluation.</p>
+  </div>
+</div>
+<div id="alert" class="alert" role="alert" hidden></div>
+<div id="evalLoading" class="kpis eval"><div class="card shimmer sk-kpi"></div><div class="card shimmer sk-kpi"></div><div class="card shimmer sk-kpi"></div><div class="card shimmer sk-kpi"></div></div>
+<div id="content" class="stack" hidden>
+  <section class="kpis eval" id="evalKpis" aria-label="Meilleure configuration"></section>
+
+  <section class="card">
+    <div class="card-head"><div><h2>Forme, squelette ou combiné</h2><p>Comparaison des trois vecteurs pour chaque distance (euclidienne, Manhattan, cosinus).</p></div>
+      <div class="seg fit" id="measureSeg" role="tablist" aria-label="Mesure"></div></div>
+    <div class="card-body"><div class="legend" id="kindLegend"></div><div id="cmpChart" class="chart"></div><p id="baseline" class="muted section-gap"></p></div>
+  </section>
+
+  <div class="row cols-2">
+    <section class="card">
+      <div class="card-head"><div><h2>Precision@K</h2><p>Précision selon le nombre de résultats retournés.</p></div>
+        <div class="field"><label class="label" for="curveMetric">Distance</label><select id="curveMetric"></select></div></div>
+      <div class="card-body"><div id="precChart" class="chart"></div></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Recall@K</h2><p>Part des images pertinentes retrouvées.</p></div></div>
+      <div class="card-body"><div id="recChart" class="chart"></div></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><h2>Toutes les configurations</h2><p>La meilleure MAP est surlignée.</p></div></div>
+    <div class="card-body flush"><div id="summary" class="table-wrap"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><h2>Résultats par classe</h2><p>Average Precision de chaque classe pour la configuration choisie.</p></div>
+      <div class="card-tools"><div class="field"><label class="label" for="pcKind">Vecteur</label><select id="pcKind"></select></div>
+      <div class="field"><label class="label" for="pcMetric">Distance</label><select id="pcMetric"></select></div></div></div>
+    <div class="card-body flush"><div id="perClass" class="table-wrap"></div></div>
+  </section>
+
+  <div class="stack" id="abPrepRow">
+    <section class="card" id="ablationCard">
+      <div class="card-head"><div><h2>Étude d'ablation</h2><p>Distance euclidienne. Effet du retrait de groupes de descripteurs sur la MAP.</p></div></div>
+      <div class="card-body stack"><div id="ablChart" class="chart"></div><div id="ablation" class="table-wrap"></div></div>
+    </section>
+    <section class="card" id="prepCard">
+      <div class="card-head"><div><h2>Sensibilité au prétraitement</h2><p>MAP selon la variante de prétraitement appliquée avant l'extraction.</p></div></div>
+      <div class="card-body stack"><div class="legend" id="prepLegend"></div><div id="prepChart" class="chart"></div><div id="prep" class="table-wrap"></div></div>
+    </section>
+  </div>
+
+  <details class="card" id="figsCard">
+    <summary><span>Figures du script d'évaluation<small>Images générées par scripts/evaluate.py, telles quelles.</small></span></summary>
+    <div class="card-body details"><div id="figs" class="row cols-2"></div><div id="prepFig" class="row cols-2 section-gap"></div></div>
+  </details>
+</div>
+{% endblock %}
